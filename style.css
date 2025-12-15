@@ -1,0 +1,143 @@
+
+
+body{
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.container{
+    background-color: beige;
+    padding-top: 5vh;
+    padding-bottom: 5vh;
+}
+
+.row1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.row2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -5vh;
+}
+
+.picbox{
+    height: 40vh;
+    aspect-ratio: 3/4;
+    border-radius: 5vh;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+    transition: scale 0.5s ease;
+    margin-left: 3vh;
+    margin-right: 3vh;
+}
+
+.picbox:hover{
+   scale: 1.1;
+}
+
+/* Glass Overlay */
+.glasscard{
+    width: 100%;
+    height: 35%;
+    padding: 1vh;
+    border-bottom-left-radius: 5vh;
+    border-bottom-right-radius: 5vh;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.05)
+    );
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    transform: translateY(100%);
+    transition: transform 0.6s ease;
+}
+
+.picbox:hover .glasscard{
+    transform: translateY(0);
+    backdrop-filter: blur(18px);
+}
+
+/* Text */
+.name{
+    font-size: 2.2vh;
+    font-weight: 600;
+}
+
+.designation{
+    font-size: 1.6vh;
+    opacity: 0.85;
+    margin-top: 0.5vh;
+    text-align: center;
+}
+
+/* Social Icons */
+.contact{
+    display: flex;
+    justify-content: center;
+    margin-top: 1vh;
+}
+
+.logo{
+    width: 4vh;
+    margin: 0.8vh;
+    border-radius: 50%;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.logo:hover{
+    transform: scale(1.2);
+    background: rgba(255,255,255,0.2);
+}
+
+/* ================================================= */
+/* ✅ LAPTOP RESPONSIVENESS (NO LAYOUT / EFFECT CHANGE) */
+/* ================================================= */
+
+@media (min-width: 840px) and (max-width: 1640px){
+
+    .container{
+        height: auto;              /* prevents vertical cut-off */
+        padding-top: 10vh;
+        padding-bottom: 10vh;
+    }
+
+    .picbox{
+        height: 40vh;              /* slightly smaller cards */
+        width: 30vh;
+        margin-left: 3vh;
+        margin-right: 3vh;
+    }
+
+    .picbox:hover{
+        scale: 1.1;               /* same effect, safer scale */
+    }
+
+    .row2{
+        margin-top: -4vh;          /* softer overlap */
+    }
+
+    .name{
+        font-size: 2.2vh;
+    }
+
+    .designation{
+        font-size: 1.6vh;
+    }
+
+    .logo{
+        width: 4vh;
+    }
+}
